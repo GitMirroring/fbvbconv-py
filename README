@@ -1,0 +1,51 @@
+fbvbconv.py is a quick Python hack to convert
+FRITZ!Box voice box recordings from proprietary
+format to wav.
+
+Tested on Debian sid with Python 3.5.2.
+Requires package libspeex1 (libspeex.so.1),
+the speex decoder is called using Python's ctypes
+module for simplicity.
+The conversion algorithm is taken from roger-router-1.9.3
+source code (https://www.tabos.org/).
+
+It worked fine for my FRITZ!Box 7390 but should
+also work on other FRITZ!Boxen.
+
+How to use:
+
+1. Enable NAS (storage access) in the FRITZ!Box
+   admin web interface (only NAS web access is needed)
+2. Go to the NAS web page and download  /fritz.nas/FRITZ/voicebox,
+   unpack the zip file to get the recodings and metadata files,
+   meta0 + rec/rec.0.000 etc.
+   Alternatively, if you have enabled NAS ftp or SMB access
+   you can copy the files this way.
+3. If you don't normally use NAS you can disable it after copying.
+4. cd to the directory containing the meta0 file and
+   run fbvbconv.py without arguments.
+   If you have additional meta* files, you need to run
+   fbvbconv.py on each of them, passing the meta* name
+   as first and only argument (untested, I only have meta0)
+
+The resulting wav files are placed in a new directory wav/
+and named like <timestamp>-<calling number>.wav.
+
+-----
+
+COPYING / LICENSE OF fbvbconv.py AND THIS DOCUMENT
+
+Copyright (C) 2017 Johannes Stezenbach
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see http://www.gnu.org/licenses/.
